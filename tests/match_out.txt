@@ -1,0 +1,14 @@
+{
+  "document_type": "配送单",
+  "parsing_rules": {
+    "header_fields": [
+      {
+        "field_name": "单据编号",
+        "pattern": "单据编号：(PS\\d+)",
+        "type": "string"
+      },
+      {
+        "field_name": "单据状态",
+        "pattern": "单据状态：(.*?)(?:\\s+复审状态|\\n)",
+        "type": "string"
+      }

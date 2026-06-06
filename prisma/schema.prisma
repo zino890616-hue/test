@@ -1,0 +1,47 @@
+// 数据库 Schema - 万能导入系统 V2
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 解析规则表
+model ParsingRule {
+  id          String   @id @default(uuid())
+  name        String
+  description String   @default("")
+  fileType    String   @default("auto") // excel, word, pdf, auto
+  config      String   // JSON string of rule config
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 订单表（出库单/运单）
+model Order {
+  id              String      @id @default(uuid())
+  externalCode    String?     // 外部编码
+  storeName       String?     // 收货门店
+  receiverName    String?     // 收件人姓名
+  receiverPhone   String?     // 收件人电话
+  receiverAddress String?     // 收件人地址
+  remark          String?     // 备注
+  items           OrderItem[] // SKU 物品列表
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+// 订单物品表（SKU 行）
+model OrderItem {
+  id          String  @id @default(uuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  skuCode     String  // SKU 物品编码
+  skuName     String  // SKU 物品名称
+  quantity    Float   // 发货数量
+  spec        String? // 规格型号
+  remark      String? // 备注
+}

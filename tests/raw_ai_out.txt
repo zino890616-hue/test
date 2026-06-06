@@ -1,0 +1,55 @@
+```json
+{
+  "skipRows": 0,
+  "headerRowIndex": 0,
+  "textParsing": [
+    {
+      "pattern": "单据编号：(PS\\d+)",
+      "target": "externalCode"
+    },
+    {
+      "pattern": "收货机构：([^\\s]+)",
+      "target": "storeName"
+    }
+  ],
+  "fieldMappings": [
+    {
+      "source": "物品编码",
+      "target": "skuCode"
+    },
+    {
+      "source": "物品名称",
+      "target": "skuName"
+    },
+    {
+      "source": "规格型号",
+      "target": "spec"
+    },
+    {
+      "source": "发货数量",
+      "target": "quantity"
+    },
+    {
+      "source": "备注",
+      "target": "remark",
+      "confidence": 0.5
+    }
+  ],
+  "footerExtraction": {
+    "textParsing": [
+      {
+        "pattern": "收货人：([^\\s]+) 收货电话：",
+        "target": "receiverName"
+      },
+      {
+        "pattern": "收货电话：(\\d{11})",
+        "target": "receiverPhone"
+      },
+      {
+        "pattern": "收货地址：(.+?) 打印次数：",
+        "target": "receiverAddress"
+      }
+    ]
+  }
+}
+```
